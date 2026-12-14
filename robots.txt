@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sohaibai4organization-collab.github.io/sitemap.xml
