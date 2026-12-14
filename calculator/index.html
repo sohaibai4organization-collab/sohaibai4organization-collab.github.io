@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:; connect-src 'none';">
+  <meta name="theme-color" content="#090c14">
+  <title>Sohaib Calculator</title>
+  <link rel="stylesheet" href="src/styles.css">
+  <link rel="stylesheet" href="src/design-system.css?v=1.2.3">
+</head>
+<body>
+  <div class="window">
+    <header class="titlebar">
+      <div class="window-brand"><img src="assets/sohaib-calculator.ico" alt=""><span>SOHAIB <b>CALCULATOR</b></span></div>
+      <div class="drag-region"></div>
+      <div class="window-actions">
+        <button class="window-action pin-action" id="pin-window" title="Always on top" aria-label="Always on top">⌖</button>
+        <button class="window-action" id="float-window" title="Open the floating calculator" aria-label="Open the floating calculator">↗</button>
+        <button class="window-action" id="minimize-window" title="Minimize" aria-label="Minimize">—</button>
+        <button class="window-action" id="maximize-window" title="Maximize or restore" aria-label="Maximize">□</button>
+        <button class="window-action close-action" id="close-window" title="Close" aria-label="Close">×</button>
+      </div>
+    </header>
+    <div class="shell">
+      <aside class="sidebar">
+        <div class="sidebar-brand">
+          <img src="assets/sohaib-calculator.ico" alt="">
+          <div><b>Sohaib Calculator</b><small>YOUR PERSONAL MATH SPACE</small></div>
+        </div>
+        <label class="sidebar-search"><span aria-hidden="true">⌕</span><input id="nav-search" type="search" placeholder="Find a calculator…" autocomplete="off" aria-label="Find a calculator"><kbd>/</kbd></label>
+        <nav class="navigation" aria-label="Main navigation">
+          <section class="nav-group">
+            <div class="sidebar-label">WORKSPACE</div>
+            <button class="nav-item active" data-page="home"><span class="nav-icon">⌂</span><span class="nav-copy">Overview</span></button>
+          </section>
+          <section class="nav-group">
+            <div class="sidebar-label">CALCULATE</div>
+            <button class="nav-item" data-page="calculator"><span class="nav-icon">＋</span><span class="nav-copy">Calculator + AI</span></button>
+            <button class="nav-item" data-page="scientific"><span class="nav-icon">∑</span><span class="nav-copy">Scientific</span></button>
+            <button class="nav-item" data-page="solver"><span class="nav-icon">✧</span><span class="nav-copy">Smart solver & AI</span></button>
+          </section>
+          <section class="nav-group">
+            <div class="sidebar-label">LIFE & MONEY</div>
+            <button class="nav-item" data-page="shopping"><span class="nav-icon">◇</span><span class="nav-copy">Shopping & tax</span></button>
+            <button class="nav-item" data-page="split"><span class="nav-icon">⇄</span><span class="nav-copy">Split a bill</span></button>
+            <button class="nav-item" data-page="finance"><span class="nav-icon">▤</span><span class="nav-copy">Loan & EMI</span></button>
+            <button class="nav-item" data-page="education"><span class="nav-icon">⌑</span><span class="nav-copy">Education</span></button>
+            <button class="nav-item" data-page="percentage"><span class="nav-icon">％</span><span class="nav-copy">Percent tools</span></button>
+            <button class="nav-item" data-page="dates"><span class="nav-icon">◷</span><span class="nav-copy">Date & time</span></button>
+            <button class="nav-item" data-page="converter"><span class="nav-icon">↔</span><span class="nav-copy">Unit converter</span></button>
+            <button class="nav-item" data-page="trip"><span class="nav-icon">➤</span><span class="nav-copy">Trip cost</span></button>
+            <button class="nav-item" data-page="business"><span class="nav-icon">▥</span><span class="nav-copy">Business</span></button>
+          </section>
+          <section class="nav-group">
+            <div class="sidebar-label">YOUR SPACE</div>
+            <button class="nav-item" data-page="history"><span class="nav-icon">↻</span><span class="nav-copy">History</span><span class="nav-count" id="history-count"></span></button>
+            <button class="nav-item" data-page="favorites"><span class="nav-icon">☆</span><span class="nav-copy">Favorites</span></button>
+            <button class="nav-item" data-page="settings"><span class="nav-icon">⚙</span><span class="nav-copy">Settings</span></button>
+          </section>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="offline-dot"></div>
+          <div class="sidebar-status"><b>Private by design</b><small>Works offline · stored on this PC</small></div>
+          <button class="sidebar-float" id="sidebar-float" title="Open floating calculator" aria-label="Open floating calculator">↗</button>
+        </div>
+      </aside>
+      <main class="main-content">
+        <div class="content-top">
+          <div><div class="eyebrow" id="page-eyebrow">YOUR PERSONAL WORKSPACE</div><h1 id="page-title">Good day.</h1></div>
+          <div class="top-actions">
+            <button class="icon-button" id="theme-toggle" title="Toggle light and dark theme" aria-label="Toggle theme">☼</button>
+            <button class="secondary-button" id="quick-calc">Calculator</button>
+            <button class="primary-button compact" id="floating-calc">Float <kbd>Ctrl ⇧ Space</kbd></button>
+          </div>
+        </div>
+        <section id="view" class="view"></section>
+      </main>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+  </div>
+  <script src="src/calculations.js"></script>
+  <script src="src/renderer.js"></script>
+</body>
+</html>

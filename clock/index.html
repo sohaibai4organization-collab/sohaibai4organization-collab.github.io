@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#080d19">
+    <title>Sohaib Clock</title>
+    <link rel="stylesheet" href="styles.css">
+      <style>.window-actions{display:none}</style>
+  </head>
+  <body>
+    <div id="app">
+      <header class="titlebar" id="titlebar">
+        <div class="brand">
+          <img src="logo/Minimalist Sohaib Clock Logo.png" alt="" class="brand-mark">
+          <span>SOHAIB <b>CLOCK</b></span>
+        </div>
+        <div class="window-actions">
+          <button class="icon-button" id="minimize-window" aria-label="Minimize">−</button>
+          <button class="icon-button" id="maximize-window" aria-label="Maximize">□</button>
+          <button class="icon-button close-button" id="close-window" aria-label="Hide to system tray" title="Hide to tray; alarms keep running">×</button>
+        </div>
+      </header>
+
+      <div class="app-layout">
+        <aside class="sidebar">
+          <div class="eyebrow">YOUR PERSONAL TIME</div>
+          <nav aria-label="Main navigation">
+            <button class="nav-item active" data-view="dashboard"><span class="nav-symbol">◷</span> Dashboard</button>
+            <button class="nav-item" data-view="alarms"><span class="nav-symbol">◉</span> Alarms <span class="nav-count" id="alarm-count">0</span></button>
+            <button class="nav-item" data-view="world"><span class="nav-symbol">◎</span> World clock</button>
+            <button class="nav-item" data-view="focus"><span class="nav-symbol">◌</span> Focus</button>
+            <button class="nav-item" data-view="stopwatch"><span class="nav-symbol">◴</span> Stopwatch</button>
+            <button class="nav-item" data-view="countdown"><span class="nav-symbol">◷</span> Countdown</button>
+            <button class="nav-item" data-view="settings"><span class="nav-symbol">✳</span> Appearance</button>
+          </nav>
+          <div class="sidebar-bottom">
+            <div class="shortcut-tip"><span class="live-dot"></span><span>Alarms stay active in tray</span></div>
+            <button id="shortcuts-button" class="text-button">Keyboard shortcuts <kbd>?</kbd></button>
+          </div>
+        </aside>
+
+        <main class="main-content">
+          <section class="view active" id="view-dashboard">
+            <div class="page-heading">
+              <div><p class="eyebrow">YOUR SPACE, YOUR PACE</p><h1>Good <span id="greeting">day</span>.</h1></div>
+              <div class="heading-actions">
+                <button class="button glass-button" id="floating-button">Floating clock</button>
+                <button class="button primary-button" id="fullscreen-button">Enter fullscreen <kbd>Ctrl ⇧ F</kbd></button>
+              </div>
+            </div>
+            <div class="dashboard-grid">
+              <article class="hero-card glass-panel" id="hero-card">
+                <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+                <div class="wallpaper-ribbon wallpaper-ribbon-one" aria-hidden="true"></div>
+                <div class="wallpaper-ribbon wallpaper-ribbon-two" aria-hidden="true"></div>
+                <div class="wallpaper-ribbon wallpaper-ribbon-three" aria-hidden="true"></div>
+                <div class="hero-top">
+                  <span class="live-label"><i></i> LIVE LOCAL TIME</span>
+                  <div class="hero-controls">
+                    <button class="button subtle-button fullscreen-theme-button" id="fullscreen-theme-button" type="button" aria-label="Change fullscreen theme">Theme · Golden</button>
+                    <button class="plain-icon" id="clock-format" aria-label="Toggle 12 or 24 hour time">12 / 24</button>
+                  </div>
+                </div>
+                <div class="fullscreen-clock-group">
+                  <div class="hero-clock-row">
+                    <div class="hero-clock" id="hero-clock">--:--<span>:--</span></div>
+                    <span class="hero-period" id="hero-period" hidden></span>
+                  </div>
+                  <div class="hero-date" id="hero-date">Loading date...</div>
+                </div>
+                <div class="hero-bottom">
+                  <div class="weather-display"><div class="weather-icon">☀</div><div><strong id="weather-value">Your weather</strong><span id="weather-place">Use location for local forecast</span></div></div>
+                  <button class="button subtle-button" id="weather-button">Get local weather</button>
+                </div>
+              </article>
+              <article class="side-card glass-panel">
+                <div class="card-heading"><div><p class="eyebrow">AT A GLANCE</p><h2>Make time yours</h2></div><span class="sparkle">✦</span></div>
+                <p class="muted-copy">A calmer clock for your desk. Stay in sync, build focus, and make every second count.</p>
+                <div class="mini-stats"><div><span id="today-day">---</span><small>DAY OF YEAR</small></div><div><span id="week-number">--</span><small>WEEK</small></div></div>
+                <button class="button wide-button" id="focus-quick-start">Start a focus session <span>→</span></button>
+              </article>
+              <article class="world-preview glass-panel">
+                <div class="section-title"><div><p class="eyebrow">A LITTLE LESS LOCAL</p><h2>World clock</h2></div><button class="text-button" data-open-view="world">View all <span>→</span></button></div>
+                <div class="world-cards" id="world-preview"></div>
+              </article>
+              <article class="alarm-preview glass-panel">
+                <div class="section-title"><div><p class="eyebrow">MAKE TOMORROW EASIER</p><h2>Next alarm</h2></div><button class="text-button" data-open-view="alarms">Manage <span>→</span></button></div>
+                <div class="next-alarm" id="next-alarm"></div>
+              </article>
+            </div>
+          </section>
+
+          <section class="view" id="view-alarms">
+            <div class="page-heading"><div><p class="eyebrow">WAKE UP ON YOUR TERMS</p><h1>Your alarms</h1></div><button class="button primary-button" id="add-alarm-button">＋ New alarm</button></div>
+            <div class="alarm-form-overlay hidden" id="alarm-form" role="dialog" aria-modal="true" aria-labelledby="alarm-form-title">
+              <section class="alarm-editor-dialog glass-panel">
+                <header class="alarm-dialog-header">
+                  <div class="alarm-dialog-heading">
+                    <span class="alarm-symbol" aria-hidden="true">◷</span>
+                    <div class="alarm-heading-copy"><p class="eyebrow">ALARM STUDIO <span class="alarm-live-indicator"></span></p><h2 id="alarm-form-title">New alarm</h2><p>Choose the moment. We’ll take care of the rest.</p></div>
+                  </div>
+                  <button type="button" class="plain-icon alarm-close" id="cancel-alarm" aria-label="Close alarm editor">×</button>
+                </header>
+                <form id="alarm-editor">
+                  <div class="alarm-dialog-body">
+                    <section class="alarm-time-card">
+                      <div class="alarm-time-block">
+                        <p class="alarm-section-label">WAKE UP AT</p>
+                        <div class="alarm-time-picker" id="alarm-time-picker" role="group" aria-label="Alarm time">
+                          <div class="time-digit-set">
+                            <button type="button" class="time-step" data-time-step="hour" data-step="-1" aria-label="Decrease hour">−</button>
+                            <input class="time-digit" type="text" id="alarm-hour-display" inputmode="numeric" maxlength="2" value="07" aria-label="Hour">
+                            <button type="button" class="time-step" data-time-step="hour" data-step="1" aria-label="Increase hour">+</button>
+                          </div>
+                          <span class="time-separator" aria-hidden="true">:</span>
+                          <div class="time-digit-set">
+                            <button type="button" class="time-step" data-time-step="minute" data-step="-1" aria-label="Decrease minute">−</button>
+                            <input class="time-digit" type="text" id="alarm-minute-display" inputmode="numeric" maxlength="2" value="00" aria-label="Minute">
+                            <button type="button" class="time-step" data-time-step="minute" data-step="1" aria-label="Increase minute">+</button>
+                          </div>
+                          <div class="alarm-period-switch" id="alarm-period" role="group" aria-label="AM or PM">
+                            <button type="button" id="alarm-period-am" data-period="AM" aria-pressed="true">AM</button>
+                            <button type="button" id="alarm-period-pm" data-period="PM" aria-pressed="false">PM</button>
+                          </div>
+                        </div>
+                        <p class="alarm-time-hint">Type a time, tap + / −, or use ↑ / ↓</p>
+                        <input type="hidden" id="alarm-time" value="07:00">
+                      </div>
+                      <div class="alarm-time-context"><span class="alarm-clock-dot"></span><span id="alarm-time-format">12-HOUR</span><small>Synced to your device</small></div>
+                    </section>
+                    <div class="alarm-details-grid">
+                      <div class="alarm-field-panel">
+                        <label for="alarm-label">Give it a name</label>
+                        <input type="text" id="alarm-label" maxlength="40" placeholder="A fresh start">
+                      </div>
+                      <div class="alarm-field-panel">
+                        <span class="alarm-field-label">Snooze duration</span>
+                        <input type="hidden" id="alarm-snooze" value="5">
+                        <div class="glass-select" data-glass-select="alarm-snooze">
+                          <button type="button" class="glass-select-trigger" id="snooze-trigger" data-glass-select-trigger aria-haspopup="listbox" aria-expanded="false" aria-controls="snooze-menu"><span class="glass-select-value">5 minutes</span><span class="glass-select-chevron" aria-hidden="true"></span></button>
+                          <div class="glass-select-menu" id="snooze-menu" role="listbox" aria-labelledby="snooze-trigger" hidden>
+                            <button type="button" class="glass-select-option" data-glass-option data-value="5" role="option" aria-selected="true"><span><strong>5 minutes</strong><small>A quick reset</small></span><i aria-hidden="true">✓</i></button>
+                            <button type="button" class="glass-select-option" data-glass-option data-value="10" role="option" aria-selected="false"><span><strong>10 minutes</strong><small>One more moment</small></span><i aria-hidden="true">✓</i></button>
+                            <button type="button" class="glass-select-option" data-glass-option data-value="15" role="option" aria-selected="false"><span><strong>15 minutes</strong><small>A longer rest</small></span><i aria-hidden="true">✓</i></button>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="alarm-field-panel alarm-sound-panel">
+                        <span class="alarm-field-label">Alarm sound</span>
+                        <input type="hidden" id="alarm-sound" value="classic">
+                        <div class="sound-control">
+                          <div class="glass-select" data-glass-select="alarm-sound">
+                            <button type="button" class="glass-select-trigger" id="sound-trigger" data-glass-select-trigger aria-haspopup="listbox" aria-expanded="false" aria-controls="sound-menu"><span class="glass-select-value">Classic bells</span><span class="glass-select-chevron" aria-hidden="true"></span></button>
+                            <div class="glass-select-menu" id="sound-menu" role="listbox" aria-labelledby="sound-trigger" hidden>
+                              <button type="button" class="glass-select-option" data-glass-option data-value="classic" role="option" aria-selected="true"><span><strong>Classic bells</strong><small>Warm, familiar double chime</small></span><i aria-hidden="true">✓</i></button>
+                              <button type="button" class="glass-select-option" data-glass-option data-value="bright" role="option" aria-selected="false"><span><strong>Bright chimes</strong><small>Clear, high-pitched notes</small></span><i aria-hidden="true">✓</i></button>
+                              <button type="button" class="glass-select-option" data-glass-option data-value="siren" role="option" aria-selected="false"><span><strong>Rising siren</strong><small>A rising sweep to wake you</small></span><i aria-hidden="true">✓</i></button>
+                              <button type="button" class="glass-select-option" data-glass-option data-value="digital" role="option" aria-selected="false"><span><strong>Digital alert</strong><small>Crisp, device-like pulses</small></span><i aria-hidden="true">✓</i></button>
+                              <button type="button" class="glass-select-option" data-glass-option data-value="pulse" role="option" aria-selected="false"><span><strong>Pulse alarm</strong><small>Short rhythmic pulses</small></span><i aria-hidden="true">✓</i></button>
+                              <button type="button" class="glass-select-option" data-glass-option data-value="deep" role="option" aria-selected="false"><span><strong>Deep gong</strong><small>Low, resonant tones</small></span><i aria-hidden="true">✓</i></button>
+                              <button type="button" class="glass-select-option" data-glass-option data-value="soft" role="option" aria-selected="false"><span><strong>Soft chime</strong><small>Gentle morning notes</small></span><i aria-hidden="true">✓</i></button>
+                            </div>
+                          </div>
+                          <button type="button" class="button glass-button sound-preview" id="preview-alarm-sound">Preview</button>
+                        </div>
+                      </div>
+                      <section class="alarm-repeat-panel" aria-labelledby="repeat-heading">
+                        <div class="alarm-repeat-heading"><div><h3 id="repeat-heading">Repeat</h3><p>Leave days unselected for a one-time alarm</p></div><span class="repeat-glyph" aria-hidden="true">↻</span></div>
+                        <div id="alarm-days"></div>
+                      </section>
+                    </div>
+                    <footer class="alarm-form-footer">
+                      <button type="button" class="button glass-button" id="cancel-alarm-secondary">Cancel</button>
+                      <button type="submit" class="button primary-button alarm-save-button"><span class="save-alarm-mark" aria-hidden="true">◷</span><span id="alarm-submit-label">Create alarm</span></button>
+                    </footer>
+                  </div>
+                </form>
+                <div class="alarm-dialog-shine" aria-hidden="true"></div>
+              </section>
+            </div>
+            <div class="alarm-list" id="alarm-list"></div>
+            <div class="empty-state glass-panel hidden" id="alarm-empty"><span class="empty-orbit">◉</span><h2>Nothing on the clock</h2><p class="muted-copy">Create an alarm and let tomorrow take care of itself.</p><button class="button primary-button" id="empty-add-alarm">Create an alarm</button></div>
+          </section>
+
+          <section class="view" id="view-world">
+            <div class="page-heading"><div><p class="eyebrow">EVERYWHERE, RIGHT NOW</p><h1>World clock</h1></div><button class="button primary-button" id="add-city-button">＋ Add a city</button></div>
+            <div class="city-add glass-panel hidden" id="city-add"><label for="city-search">Search cities<input type="search" id="city-search" placeholder="City, country, or timezone"></label><label for="city-select">Choose a city<select id="city-select"></select></label><button class="button primary-button" id="confirm-city">Add city</button><button class="button glass-button" id="cancel-city">Cancel</button></div>
+            <div class="city-grid" id="city-grid"></div>
+          </section>
+
+          <section class="view" id="view-focus">
+            <div class="page-heading"><div><p class="eyebrow">PROTECT YOUR ATTENTION</p><h1>Focus mode</h1></div><div class="session-count"><span id="session-count">0</span> sessions completed</div></div>
+            <div class="focus-layout">
+              <article class="focus-card glass-panel">
+                <div class="focus-tabs"><button class="focus-tab active" data-mode="work">Focus</button><button class="focus-tab" data-mode="break">Break</button></div>
+                <div class="focus-ring" id="focus-ring"><div class="focus-ring-inner"><span class="focus-label" id="focus-label">TIME TO FOCUS</span><strong id="focus-clock">25:00</strong><span class="focus-cycle" id="focus-cycle">Your next small win starts here</span></div></div>
+                <div class="focus-controls"><button class="button primary-button" id="focus-toggle">Start focus</button><button class="button glass-button" id="focus-reset">Reset</button></div>
+                <p class="shortcut-hint">Press <kbd>Space</kbd> to start or pause</p>
+              </article>
+              <article class="focus-settings glass-panel"><p class="eyebrow">YOUR RHYTHM</p><h2>Make room to breathe</h2><p class="muted-copy">Work in intentional sprints, then take a real break. Your completed sessions are saved on this device.</p><label>Focus minutes<input type="number" min="1" max="180" id="work-minutes"></label><label>Break minutes<input type="number" min="1" max="60" id="break-minutes"></label><button class="button glass-button" id="save-focus-settings">Update timer</button></article>
+            </div>
+          </section>
+
+          <section class="view" id="view-stopwatch">
+            <div class="page-heading"><div><p class="eyebrow">EVERY SECOND, ACCOUNTED FOR</p><h1>Stopwatch</h1></div></div>
+            <article class="timer-card glass-panel">
+              <p class="eyebrow">ELAPSED TIME</p><div class="stopwatch-clock" id="stopwatch-clock">00:00<span>.00</span></div>
+              <div class="timer-controls"><button class="button primary-button" id="stopwatch-toggle">Start</button><button class="button glass-button" id="stopwatch-lap">Lap</button><button class="button glass-button" id="stopwatch-reset">Reset</button></div>
+              <div class="lap-list" id="lap-list"></div>
+              <p class="shortcut-hint">Press <kbd>S</kbd> to start or pause</p>
+            </article>
+          </section>
+
+          <section class="view" id="view-countdown">
+            <div class="page-heading"><div><p class="eyebrow">GIVE YOUR MOMENT A SHAPE</p><h1>Countdown</h1></div></div>
+            <article class="timer-card glass-panel">
+              <p class="eyebrow">TIME REMAINING</p><div class="stopwatch-clock" id="countdown-clock">05:00</div>
+              <div class="countdown-inputs"><label>Minutes<input type="number" id="countdown-minutes" min="0" max="999" value="5"></label><label>Seconds<input type="number" id="countdown-seconds" min="0" max="59" value="0"></label></div>
+              <div class="timer-controls"><button class="button primary-button" id="countdown-toggle">Start countdown</button><button class="button glass-button" id="countdown-reset">Reset</button></div>
+              <p class="shortcut-hint">A louder alert marks the end</p>
+            </article>
+          </section>
+
+          <section class="view" id="view-settings">
+            <div class="page-heading"><div><p class="eyebrow">MAKE IT FEEL LIKE YOURS</p><h1>Appearance</h1></div></div>
+            <div class="settings-grid">
+              <article class="settings-card glass-panel"><p class="eyebrow">THE ATMOSPHERE</p><h2>Choose a backdrop</h2><div class="background-options"><button class="background-choice aurora-choice selected" data-background="aurora"><span></span>Aurora</button><button class="background-choice midnight-choice" data-background="midnight"><span></span>Midnight</button><button class="background-choice sunset-choice" data-background="sunset"><span></span>Afterglow</button><button class="background-choice ocean-choice" data-background="ocean"><span></span>Deep ocean</button></div></article>
+              <article class="settings-card glass-panel">
+                <p class="eyebrow">THE DETAILS</p><h2>Clock preferences</h2>
+                <label class="setting-row">Accent color<input type="color" id="accent-color"></label>
+                <label class="setting-row">Clock type<select id="clock-font"><option value="Inter">Modern</option><option value="Georgia">Editorial</option><option value="monospace">Digital</option></select></label>
+                <label class="setting-row">Number style<select id="numeral-style"><option value="stretched">Extended · iPhone</option><option value="fluid">Liquid</option><option value="rounded">Soft</option><option value="condensed">Condensed</option><option value="outline">Outline</option><option value="digital">Segmented</option><option value="mono">Monospaced</option><option value="classic">Classic serif</option></select></label>
+                <label class="setting-row">Time format<select id="time-format"><option value="12">12-hour</option><option value="24">24-hour</option></select></label>
+                <label class="setting-row">Show seconds<select id="show-seconds"><option value="yes">Yes</option><option value="no">No</option></select></label>
+                <label class="setting-row">Alert volume<span class="volume-control"><input type="range" id="sound-volume" min="50" max="100" step="5"><output id="sound-volume-value">90%</output></span></label>
+                <div class="numeral-preview" aria-live="polite"><div><span>LIVE PREVIEW</span><strong id="numeral-preview-value">08:45:12</strong></div><small id="numeral-preview-date">YOUR TIME · YOUR STYLE</small></div>
+                <button type="button" class="button glass-button" id="test-alert-sound">Test alarm sound</button>
+              </article>
+              <article class="settings-card glass-panel"><p class="eyebrow">DESIGNED FOR YOUR DESK</p><h2>Fullscreen & floating clock</h2><p class="muted-copy">Take the main clock full-screen with a warm, satin-like liquid-glass wallpaper inspired by iPhone lock screens, or keep a small always-on-top clock with stopwatch and timer modes.</p><div class="settings-actions"><button class="button primary-button" id="settings-fullscreen">Enter fullscreen</button><button class="button glass-button" id="settings-floating">Open floating clock</button></div><p class="shortcut-hint"><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>F</kbd> fullscreen · <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>M</kbd> floating</p></article>
+              <article class="settings-card glass-panel"><p class="eyebrow">YOUR DAILY FLOW</p><h2>Startup & fullscreen</h2><label class="setting-row">Open this page at startup<select id="startup-view"><option value="dashboard">Dashboard</option><option value="alarms">Alarms</option><option value="world">World clock</option><option value="focus">Focus</option><option value="stopwatch">Stopwatch</option><option value="countdown">Countdown</option></select></label><label class="setting-row">Fullscreen style<select id="fullscreen-style"><option value="liquid">Golden liquid glass</option><option value="classic">Classic</option><option value="minimal">Minimal</option></select></label><label class="setting-row">Launch at sign-in<input type="checkbox" id="startup-login"></label><label class="setting-row">Missed alarms<select id="missed-alarm-behavior"><option value="ring">Ring once when I return</option><option value="skip">Skip missed alarms</option></select></label><p class="muted-copy sleep-note">Alarms run while the clock is open or in the tray. Windows may suspend apps during sleep; this app cannot wake the PC, but can alert after Windows resumes.</p></article>
+            </div>
+          </section>
+        </main>
+      </div>
+      <div class="toast" id="toast" role="status"></div>
+      <div class="alarm-overlay hidden" id="alarm-overlay" role="dialog" aria-modal="true">
+        <div class="alarm-dialog glass-panel"><span class="alarm-bell">◉</span><p class="eyebrow">IT'S TIME</p><h2 id="ringing-label">Alarm</h2><p id="ringing-time"></p><div class="alarm-dialog-actions"><button class="button glass-button" id="dismiss-alarm">Dismiss</button><button class="button primary-button" id="snooze-alarm">Snooze 5 min</button></div></div>
+      </div>
+      <div class="shortcuts-overlay hidden" id="shortcuts-overlay" role="dialog" aria-modal="true">
+        <div class="shortcuts-dialog glass-panel"><div class="form-heading"><div><p class="eyebrow">QUICK CONTROL</p><h2>Keyboard shortcuts</h2></div><button class="plain-icon" id="close-shortcuts" aria-label="Close">×</button></div><div class="shortcut-row"><span>Fullscreen clock</span><kbd>Ctrl + Shift + F</kbd></div><div class="shortcut-row"><span>Floating clock</span><kbd>Ctrl + Shift + M</kbd></div><div class="shortcut-row"><span>Start / pause focus</span><kbd>Space</kbd></div><div class="shortcut-row"><span>Start / pause stopwatch</span><kbd>S</kbd></div><div class="shortcut-row"><span>Find a city</span><kbd>Ctrl + K</kbd></div><div class="shortcut-row"><span>Navigate views</span><kbd>Alt + 1–6</kbd></div><div class="shortcut-row"><span>Show shortcuts</span><kbd>?</kbd></div><div class="shortcut-row"><span>Exit fullscreen / dialog</span><kbd>Esc</kbd></div></div>
+      </div>
+      <div class="mini-clock hidden" id="mini-clock">
+        <div class="mini-actions">
+          <button id="mini-fullscreen" aria-label="Toggle floating fullscreen">Fullscreen</button>
+          <button id="mini-close" aria-label="Close floating clock" title="Close">×</button>
+        </div>
+        <div class="mini-mode-tabs" role="group" aria-label="Floating clock mode">
+          <button class="mini-mode-button active" data-mini-mode="clock" aria-pressed="true">Clock</button>
+          <button class="mini-mode-button" data-mini-mode="stopwatch" aria-pressed="false">Stopwatch</button>
+          <button class="mini-mode-button" data-mini-mode="countdown" aria-pressed="false">Timer</button>
+        </div>
+        <section class="mini-panel mini-clock-panel" data-mini-panel="clock" aria-label="Floating clock">
+          <div class="mini-time" id="mini-time">--:--</div><div class="mini-date" id="mini-date"></div>
+        </section>
+        <section class="mini-panel" data-mini-panel="stopwatch" aria-label="Floating stopwatch" hidden>
+          <div class="mini-stopwatch-time" id="mini-stopwatch-time">00:00<span>.00</span></div>
+          <div class="mini-controls">
+            <button class="mini-control-primary" id="mini-stopwatch-toggle">Start</button>
+            <button class="mini-control-secondary" id="mini-stopwatch-reset">Reset</button>
+          </div>
+        </section>
+        <section class="mini-panel" data-mini-panel="countdown" aria-label="Floating timer" hidden>
+          <div class="mini-countdown-time" id="mini-countdown-time">05:00</div>
+          <div class="mini-countdown-inputs">
+            <label><span class="sr-only">Minutes</span><input type="number" id="mini-countdown-minutes" min="0" max="999" value="5" aria-label="Timer minutes"></label>
+            <span>:</span>
+            <label><span class="sr-only">Seconds</span><input type="number" id="mini-countdown-seconds" min="0" max="59" value="0" aria-label="Timer seconds"></label>
+          </div>
+          <div class="mini-controls">
+            <button class="mini-control-primary" id="mini-countdown-toggle">Start</button>
+            <button class="mini-control-secondary" id="mini-countdown-reset">Reset</button>
+          </div>
+        </section>
+      </div>
+    </div>
+    <script type="module" src="./app-entry.js"></script>
+  </body>
+</html>
